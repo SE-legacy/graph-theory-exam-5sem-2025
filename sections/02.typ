@@ -5,8 +5,25 @@
 Три поссорившихся соседа имеют три общих колодца. Можно ли провести
 непересекающиеся дорожки от каждого дома к каждому колодцу?
 
-// FIX: #image("images/t3m8ch-003.png")
-
+#figure(
+  diagram(
+    node-shape: f.shapes.circle,
+    node-stroke: 0.6pt,
+    node-inset: 4pt,
+    {
+      let houses = (1.5cm, 0cm, -1.5cm).map(x => (x, 2.4cm))
+      let wells = (1.5cm, 0cm, -1.5cm).map(x => (x, 0cm))
+      for group in (houses, wells) {
+        for (i, pos) in group.enumerate() { node(pos, "") }
+      }
+      for house in houses {
+        for well in wells { edge(house, well) }
+      }
+    },
+  ),
+  caption: [$K_(3,3)$],
+  numbering: none,
+)
 
 == Математическая модель интернета --- веб-граф
 Вершинами этого графа будут сайты, и между двумя вершинами $A$, $B$ мы проведем
