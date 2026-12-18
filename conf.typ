@@ -99,10 +99,10 @@
 	top: 0.5pt, left: none, right: 0.5pt, bottom: 0.5pt
 ), width: 4pt, height: auto, fill: none, inset: 2pt, baseline: 15%)
 
-// Функция для нумерования формул #eq($y = x$, id: <eq:eq1>)
+// Нумерация формул: #equ($ y = x $, id: <eq:eq1>)
 #let equ(eq, id: none) = {
-  let body = if type(id) == none {eq} else if type(id) == label [#eq #id] else [#eq <#id>]
-  let numbering = if type(id) != none { "(1)" } else { none }
-  set math.equation(numbering: numbering, supplement: [])
-  body
+  if id == none { return eq }
+  let id = if type(id) == str { label(id) } else { id }
+  set math.equation(numbering: "(1)", supplement: [])
+  [#eq #id]
 }
