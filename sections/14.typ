@@ -86,49 +86,59 @@
     columns: (1fr, 1fr),
     align: center + horizon,
     figure(
-    diagram(
-      node-shape: f.shapes.circle, node-fill: none, node-stroke: black,
-      node-inset: 2pt,
-      {
-        let x1 = (0cm, 1.5cm)
-        let x2 = (0cm, 0cm)
-        edge(x1, x2)
-        for p in (x1, x2) { node(p, "") }
-        node((-0.55cm, 1.5cm), $x_1$, fill: none, stroke: none, inset: 0pt, snap: false)
-        node((-0.55cm, 0cm), $x_2$, fill: none, stroke: none, inset: 0pt, snap: false)
-      },
+      diagram(
+        node-shape: f.shapes.circle,
+        node-fill: none,
+        node-stroke: black,
+        node-inset: 2pt,
+        {
+          let x1 = (0cm, 1.5cm)
+          let x2 = (0cm, 0cm)
+          edge(x1, x2)
+          for p in (x1, x2) { node(p, "") }
+          node((-0.55cm, 1.5cm), $x_1$, fill: none, stroke: none, inset: 0pt, snap: false)
+          node((-0.55cm, 0cm), $x_2$, fill: none, stroke: none, inset: 0pt, snap: false)
+        },
+      ),
+      caption: [$G_2$],
+      numbering: none,
     ),
-    caption: [$G_2$], numbering: none,
-  ),
 
-  figure(
-    diagram(
-      node-shape: f.shapes.circle, node-fill: none, node-stroke: black,
-      node-inset: 2pt,
-      {
-        let x1 = (0cm, 1.5cm)
-        let x2 = (0cm, 0cm)
-        let y1 = (1.8cm, 1.5cm)
-        let y2 = (1.8cm, 0cm)
-        let z = (2.5cm, 0.75cm)
-        for (a, b) in ((x1, x2), (x1, y2), (x2, y1), (y1, z), (y2, z)) {
-          edge(a, b)
-        }
-        for p in (x1, x2, y1, y2, z) { node(p, "") }
-        for (p, label) in (
-          ((-0.55cm, 1.5cm), $x_1$), ((-0.55cm, 0cm), $x_2$),
-          ((1.8cm, 2.05cm), $y_1$), ((1.8cm, -0.55cm), $y_2$),
-          ((3.05cm, 0.75cm), $z$),
-        ) { node(p, label, fill: none, stroke: none, inset: 0pt, snap: false) }
-      },
-    ),
-    caption: [$G_3$], numbering: none,
+    figure(
+      diagram(
+        node-shape: f.shapes.circle,
+        node-fill: none,
+        node-stroke: black,
+        node-inset: 2pt,
+        {
+          let x1 = (0cm, 1.5cm)
+          let x2 = (0cm, 0cm)
+          let y1 = (1.8cm, 1.5cm)
+          let y2 = (1.8cm, 0cm)
+          let z = (2.5cm, 0.75cm)
+          for (a, b) in ((x1, x2), (x1, y2), (x2, y1), (y1, z), (y2, z)) {
+            edge(a, b)
+          }
+          for p in (x1, x2, y1, y2, z) { node(p, "") }
+          for (p, label) in (
+            ((-0.55cm, 1.5cm), $x_1$),
+            ((-0.55cm, 0cm), $x_2$),
+            ((1.8cm, 2.05cm), $y_1$),
+            ((1.8cm, -0.55cm), $y_2$),
+            ((3.05cm, 0.75cm), $z$),
+          ) { node(p, label, fill: none, stroke: none, inset: 0pt, snap: false) }
+        },
+      ),
+      caption: [$G_3$],
+      numbering: none,
     ),
   )
 
   #figure(
     diagram(
-      node-shape: f.shapes.circle, node-fill: none, node-stroke: black,
+      node-shape: f.shapes.circle,
+      node-fill: none,
+      node-stroke: black,
       node-inset: 2pt,
       {
         let xs = ((-3cm, 0.7cm), (-1.85cm, -2.5cm), (1.85cm, -2.5cm), (3cm, 0.7cm), (0cm, 2.8cm))
@@ -143,11 +153,16 @@
         }
         for p in xs + ys + (z,) { node(p, "") }
         let labels = (
-          ((-3.55cm, 0.95cm), $x_1$), ((-2.1cm, -3.05cm), $x_2$),
-          ((2.1cm, -3.05cm), $x_3$), ((3.55cm, 0.95cm), $x_4$),
-          ((0cm, 3.35cm), $x_5$), ((-1.55cm, 0.5cm), $y_1$),
-          ((-1cm, -1.65cm), $y_2$), ((1cm, -1.65cm), $y_3$),
-          ((1.55cm, 0.5cm), $y_4$), ((0.45cm, 1.35cm), $y_5$),
+          ((-3.55cm, 0.95cm), $x_1$),
+          ((-2.1cm, -3.05cm), $x_2$),
+          ((2.1cm, -3.05cm), $x_3$),
+          ((3.55cm, 0.95cm), $x_4$),
+          ((0cm, 3.35cm), $x_5$),
+          ((-1.55cm, 0.5cm), $y_1$),
+          ((-1cm, -1.65cm), $y_2$),
+          ((1cm, -1.65cm), $y_3$),
+          ((1.55cm, 0.5cm), $y_4$),
+          ((0.45cm, 1.35cm), $y_5$),
           ((0.4cm, -0.15cm), $z$),
         )
         for (p, label) in labels {
@@ -155,7 +170,8 @@
         }
       },
     ),
-    caption: [$G_4$], numbering: none,
+    caption: [$G_4$],
+    numbering: none,
   )
 
   Покажем по индукции, что граф Грётцша $G_4$, а также любые графы $G_(k + 1)$,
@@ -194,4 +210,64 @@
   то такой способ окраски графа $G_k$ будет правильным. Однако этот способ
   окраски требует лишь $(k - 1)$ цветов, что противоречит индукционному
   предположению.
+
+== Хроматический многочлен
+
+/ Определение: Пусть некоторый граф $G$ является правильно $k$-раскрашиваемым графом.
+  Хроматическим многочленом $P_G (k)$ называется функция, принимающая в точках $k =
+  0, 1, 2$ значения, равные количеству правильных раскрасок вершин графа $G$.
+
+/ Пример: для $K_3$. $lambda(K_3) = 3$:
+  - $P_K_3 (0) = P_K_3 (1) = P_K_3 (2) = 0$
+  - $P_K_3 (3) = 3 dot 2 dot 1 = 3$
+
+  Для $K_n$ аналогично:
+  - $k = 0, 1, ..., n-1 quad P_K_n (k) = 0$
+  - $z = k, k + 1, ... quad P_K_3 (z) = z (z - 1) ... (z - n + 1)$
+
+/ Лемма: Пусть ребро $e = {x, y}$. Хроматические многочлены графов $G$, $G - e$, $G slash e$ (стягивание ребра $e$
+  в вершину) связаны следующим соотношением:
+
+  $ P_(G - e) (z) = P_G (z) + P_(G slash e) (z) $
+
+  *Доказательство:*
+
+  Все произвольные раскраски графа $G - e$ можно разбить на два блока:
+  1. $x$ и $y$ окрашены в один цвет. Их количество: $P_(G slash e) (z)$.
+  2. $x$ и $y$ окрашены в разные цвета. Их количество: $P_G (z)$.
+
+/ Теорема: для любого графа $G$, построенного на $n$ вершинах, функция
+  $P_G (z)$ представляет собой полином степени $n$ с целыми коэффициентами,
+  причем коэффициент при $z^n$ всегда равен единице, а знаки коэффициентов при
+  остальных степенях чередуются.
+
+  $
+    P_G (z) = 1 dot z^n - c_(n-1) dot z^(n-1) + c_(n-2) dot z^(n-2) - dots + (-1)^n c_0, quad c_i in ZZ_+ forall i = 0, ..., n-1.
+  $
+
+/ Следствие: абсолютное значение коэффициента при $z^(n-1)$ в полиноме $P_G (z)$
+  совпадает с количеством ребер в графе $G$.
+
+  *Доказательство:*
+
+  По индукции по количеству вершин и количеству ребер графа.
+
+  База индукции верна --- для пустого графа формула верная:
+
+  $ P_(overline(K)_n) (z) = z^n. $
+
+  Пусть граф $G$ имеет $n$ вершин. Утверждение верно для графов с $n-1$ вершинами, а
+  также для графов с $n$ вершинами и с меньшим чем у $G$ количеством ребер. По лемме имеем
+
+  $ P_G (z) = P_(G - e) (z) - P_(G slash e) (z). $
+
+  Но в графе $G - e$ на 1 ребро меньше, чем у $G$, а в графе $G slash e$
+  по сравнению с исходным графом $G$ на единицу меньше вершин и на единицу
+  меньше ребер. Следовательно, для этих графов все утверждения теоремы
+  выполнены, т. е.
+
+  $ P_(G - e) (z) = z^n - a_(n-1) z^(n-1) + a_(n-2) z^(n-2) - dots + (-1)^n a_0, quad a_i in ZZ_+, $
+  $ P_(G slash e) (z) = z^(n-1) - b_(n-2) z^(n-2) + b_(n-3) z^(n-3) - dots + (-1)^(n-1) b_0, quad b_j in ZZ_+. $
+
+  $ P_G (z) = z^n - (a_(n-1) + 1) z^(n-1) + (a_(n-2) + b_(n-2)) z^(n-2) - dots + (-1)^n (a_0 + b_0). $
 
