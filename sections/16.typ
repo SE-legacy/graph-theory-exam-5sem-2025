@@ -57,6 +57,9 @@ void bfs(v) {
 *Рекурсивный обход*
 
 ```
+for v in V
+  used[v] = 0
+
 void dfs(v) {
   used[v] = 1
   for u in Adj[v] {
@@ -92,6 +95,7 @@ void dfs(v) {
     columns: 3,
     stroke: 0.5pt,
     inset: (x: 7pt, y: 2pt),
+    align: left,
     table.header([`used`], [Стек $s$], [Экран]),
     [`00000000`], [---], [---],
     [`10000000`], [1], [1],
@@ -146,11 +150,10 @@ def DFS_VISIT(u):             // Открыта белая вершина u
 ```
 k = 0;
 for (v in V)
-    if (!used[v])
-    {
-        k++;
-        dfs(v);
-    }
+  if (!used[v]) {
+    k++;
+    dfs(v);
+  }
 ```
 
 == Поиск кратчайших путей
@@ -298,10 +301,10 @@ $ G = (V, E), quad (V, T), quad T subset.eq E $
 
 ```
 for (w in Adj[u])
-    if (!used[w])
-    {
-        T = T + (u, w);
-    }
+  if (!used[w]) {
+    T = T + (u, w);
+    dfs(w);
+  }
 ```
 
 *Пример.* Для графа из примеров обхода получаем следующие рёбра стягивающего дерева при старте из вершины $1$.
