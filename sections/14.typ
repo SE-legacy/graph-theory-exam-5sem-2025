@@ -1,3 +1,5 @@
+#import "@preview/fletcher:0.5.8" as f: diagram, edge, node
+
 / Раскраска вершин: --- разбиение множества вершин на блоки-цвета.
 
 / Вершинная раскраска графа $G$: --- это функция $f: V -> {1, 2, 3, dots, k}$
@@ -65,11 +67,96 @@
 
   *Доказательство:*
 
+  Рассмотрим следующий алгоритм, позволяющий из произвольного простого $k$-
+  хроматического графа $G_k$ получить $G_(k+1)$, содержащий $G_k$ в качестве
+  подграфа.
+
+  1. Добавим к множеству $V(G_k) = {x_1, x_2, ..., x_n}$ вершины $Y = {y_1, y_2,
+      ..., y_n}$ и одну вершину $z$.
+  2. Для каждого $i = 1, ..., n$ соединим ребрами вершину $y_i$ со всеми
+    смежными вершинами $x_i$.
+  3. Соединим $z$ со всеми вершинами из $Y$.
+
   Рассмотрим в качестве примера 2-хроматический граф $G_2 = K_2$. Первая
   итерация описанной выше конструкции позволяет получить из него 3-хроматический
-  граф $G_3 = C_5$. Следующая итерация, примененная к графу $C_5$. Следующая
-  итерация, примененная к графу $C_5$, дает нам так называемый граф Грётцша
-  $G_4$
+  граф $G_3 = C_5$. Следующая итерация, примененная к графу $C_5$,
+  дает нам так называемый граф Грётцша $G_4$.
+
+  #grid(
+    columns: (1fr, 1fr),
+    align: center + horizon,
+    figure(
+    diagram(
+      node-shape: f.shapes.circle, node-fill: none, node-stroke: black,
+      node-inset: 2pt,
+      {
+        let x1 = (0cm, 1.5cm)
+        let x2 = (0cm, 0cm)
+        edge(x1, x2)
+        for p in (x1, x2) { node(p, "") }
+        node((-0.55cm, 1.5cm), $x_1$, fill: none, stroke: none, inset: 0pt, snap: false)
+        node((-0.55cm, 0cm), $x_2$, fill: none, stroke: none, inset: 0pt, snap: false)
+      },
+    ),
+    caption: [$G_2$], numbering: none,
+  ),
+
+  figure(
+    diagram(
+      node-shape: f.shapes.circle, node-fill: none, node-stroke: black,
+      node-inset: 2pt,
+      {
+        let x1 = (0cm, 1.5cm)
+        let x2 = (0cm, 0cm)
+        let y1 = (1.8cm, 1.5cm)
+        let y2 = (1.8cm, 0cm)
+        let z = (2.5cm, 0.75cm)
+        for (a, b) in ((x1, x2), (x1, y2), (x2, y1), (y1, z), (y2, z)) {
+          edge(a, b)
+        }
+        for p in (x1, x2, y1, y2, z) { node(p, "") }
+        for (p, label) in (
+          ((-0.55cm, 1.5cm), $x_1$), ((-0.55cm, 0cm), $x_2$),
+          ((1.8cm, 2.05cm), $y_1$), ((1.8cm, -0.55cm), $y_2$),
+          ((3.05cm, 0.75cm), $z$),
+        ) { node(p, label, fill: none, stroke: none, inset: 0pt, snap: false) }
+      },
+    ),
+    caption: [$G_3$], numbering: none,
+    ),
+  )
+
+  #figure(
+    diagram(
+      node-shape: f.shapes.circle, node-fill: none, node-stroke: black,
+      node-inset: 2pt,
+      {
+        let xs = ((-3cm, 0.7cm), (-1.85cm, -2.5cm), (1.85cm, -2.5cm), (3cm, 0.7cm), (0cm, 2.8cm))
+        let ys = ((-1.1cm, 0.15cm), (-0.7cm, -1.15cm), (0.7cm, -1.15cm), (1.1cm, 0.15cm), (0cm, 1.15cm))
+        let z = (0cm, -0.15cm)
+        for i in range(5) {
+          let j = calc.rem(i + 1, 5)
+          edge(xs.at(i), xs.at(j))
+          edge(xs.at(i), ys.at(j))
+          edge(xs.at(j), ys.at(i))
+          edge(z, ys.at(i))
+        }
+        for p in xs + ys + (z,) { node(p, "") }
+        let labels = (
+          ((-3.55cm, 0.95cm), $x_1$), ((-2.1cm, -3.05cm), $x_2$),
+          ((2.1cm, -3.05cm), $x_3$), ((3.55cm, 0.95cm), $x_4$),
+          ((0cm, 3.35cm), $x_5$), ((-1.55cm, 0.5cm), $y_1$),
+          ((-1cm, -1.65cm), $y_2$), ((1cm, -1.65cm), $y_3$),
+          ((1.55cm, 0.5cm), $y_4$), ((0.45cm, 1.35cm), $y_5$),
+          ((0.4cm, -0.15cm), $z$),
+        )
+        for (p, label) in labels {
+          node(p, label, fill: none, stroke: none, inset: 0pt, snap: false)
+        }
+      },
+    ),
+    caption: [$G_4$], numbering: none,
+  )
 
   Покажем по индукции, что граф Грётцша $G_4$, а также любые графы $G_(k + 1)$,
   полученные в результате применения данной процедуры к графам $G_k$, являются
