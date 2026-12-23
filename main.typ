@@ -1,26 +1,15 @@
-#import "conf.typ": details, generateAll
-#import "@preview/oxifmt:1.0.0": strfmt
-#set heading(numbering: "1.1")
-#generateAll()
-#set page(numbering: "1")
+#set page(paper: "a4", columns: 2, margin: 1cm)
+#set text(lang: "ru", size: 8pt, top-edge: 1em)
+#set par(leading: 2pt, spacing: 3pt)
 
-#show figure.where(kind: image): set figure(supplement: "Рис.")
-#show figure.where(kind: table): set figure(supplement: "Табл.")
+#show heading: it => block(above: 0pt, below: 3pt)[
+  #set align(center)
+  #set text(size: 9pt, weight: "bold")
+  #set par(leading: 0pt)
+  #smallcaps(it.body)
+]
 
-#let i = 1
-
-#{
-  let numbering = ""
-  if details.sections.numbering {
-    if details.sections.prefix.len() > 0 {
-      numbering += details.sections.prefix + " "
-    }
-    numbering += "1.1. "
-  }
-  for section in details.sections.sections {
-    heading(eval(section, mode: "markup"), numbering: numbering, hanging-indent: 0pt)
-    include strfmt("sections/{:02}.typ", i)
-    pagebreak(weak: true)
-    i += 1
-  }
+#for num in range(1, 4) {
+  let filename = "sections/" + if num < 10 { "0" + str(num) } else { str(num) }
+  block(breakable: false, below: 10pt)[#include (filename + ".typ")]
 }
