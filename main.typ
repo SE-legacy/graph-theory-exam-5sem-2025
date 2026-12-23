@@ -10,5 +10,5 @@
 
 #for num in range(1, 19) {
   let filename = "sections/" + if num < 10 { "0" + str(num) } else { str(num) }
-  block(breakable: false, below: 10pt)[#include (filename + ".typ")]
+  block(breakable: num == 16, below: 10pt)[#include (filename + ".typ")]
 }
